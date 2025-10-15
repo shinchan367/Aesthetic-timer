@@ -1,0 +1,207 @@
+/* Base styles */
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #bbddab;
+}
+
+
+
+/* Base wrapper styles */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  height: auto; /* default */
+  justify-content: flex-start; /* default vertical alignment */
+}
+
+/* Center wrapper when container is maximized */
+.wrapper.centered {
+  height: 100vh;               /* full viewport height */
+  justify-content: center;     /* center vertically */
+}
+
+/* Center wrapper when container is maximized */
+.wrapper.maximized {
+  height: 100vh;               /* take full viewport height */
+  justify-content: center;     /* center vertically */
+  gap: 0;                      /* remove extra spacing */
+}
+
+
+/* Remove gap when maximized */
+.container.maximized ~ .wrapper,
+.container.maximized .wrapper {
+  gap: 0;
+}
+
+
+.container {
+  display: inline-block;   /* shrink to content normally */
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 2px solid #333;
+  text-align: center;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* Optional: remove width if set before */
+
+
+
+/* Arrow */
+.arrow {
+  cursor: pointer;
+  font-size: 24px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.arrow:hover {
+  color: #007bff;
+}
+
+/* Clock area */
+.clock-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+}
+
+/* FlipClock base styling */
+.flip-clock-wrapper {
+  font-size: 40px;
+  transition: all 0.3s ease;
+}
+
+/* FlipClock cards styling */
+.flip-clock-wrapper ul li a div div.inn {
+  background-color: #a1d0a2;
+  color: #2b2b2b;
+  border-radius: 6px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Notification */
+.notification {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin-top: 15px;
+  transition: opacity 0.3s ease;
+}
+
+.bell {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Input area */
+.input-area {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.input-area input {
+  width: 70px;
+  padding: 5px;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.btn {
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  background-color: #4caf50;
+  color: white;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background-color: #45a049;
+}
+
+/* Dropdown */
+.dropdown select {
+  padding: 8px 16px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 2px solid #4caf50;
+  background-color: #d9f0d5;
+  color: #2b672b;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  cursor: pointer;
+}
+
+/* Flip clock label font */
+.flip-clock-divider .flip-clock-label {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  font-size: 15px;
+}
+
+/* ===== Maximized State ===== */
+/* ===== Maximized State ===== */
+.container.maximized {
+  width: 940px;
+  height: 450px;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0 auto;         /* center horizontally */
+        /* reduce space above content */
+  padding-bottom: 0;      /* remove extra bottom padding */
+}
+
+.container.maximized .clock-area {
+  transform: scale(2);
+  height: 120px;
+  transition: transform 0.4s ease;
+}
+
+.container.maximized .input-area,
+.container.maximized .button-row,
+.container.maximized .notification {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.container.maximized .arrow {
+  transform: rotate(180deg);
+  
+}
+
